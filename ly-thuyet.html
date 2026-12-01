@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lý thuyết | Nhóm 5</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+  <header>
+    <nav class="menu">
+      <a class="logo" href="index.html">Nhóm 5</a>
+      <a href="index.html">Trang chủ</a>
+      <a href="ly-thuyet.html" aria-current="page">Lý thuyết</a>
+      <a href="module1.html">Module 1</a>
+      <a href="module2.html">Module 2</a>
+      <a href="module3.html">Module 3</a>
+      <a href="module4.html">Module 4</a>
+      <a href="bang-chung.html">Bằng chứng</a>
+      <a href="tai-lieu.html">Tài liệu</a>
+      <a href="thanh-vien.html">Thành viên</a>
+    </nav>
+  </header>
+
+  <main class="bai">
+
+    <h1>Cơ sở lý thuyết</h1>
+    <p>Trang này giải thích nền tảng sinh học bức xạ của hyperfractionation: vì sao chia liều thành nhiều buổi nhỏ lại có lợi, và các công thức dùng trong 4 module.</p>
+
+    <!-- MỤC 1 -->
+    <section class="muc">
+      <h2>1. Mô hình tuyến tính–bậc hai (LQ)</h2>
+      <p>Tỉ lệ tế bào còn sống sau một liều xạ D được mô tả bằng công thức:</p>
+      <p class="cong-thuc">S = exp(−αD − βD²)</p>
+      <div class="bang-cuon"><table>
+        <tr><th>Ký hiệu</th><th>Ý nghĩa</th></tr>
+        <tr><td>S</td><td>Tỉ lệ tế bào sống sót</td></tr>
+        <tr><td>D</td><td>Liều xạ (Gy)</td></tr>
+        <tr><td>α</td><td>Thành phần tuyến tính: tổn thương gây chết ngay trong một lần bức xạ, không sửa được</td></tr>
+        <tr><td>β</td><td>Thành phần bậc hai: tổn thương tích lũy từ hai sự kiện, tăng nhanh theo bình phương liều</td></tr>
+        <tr><td>α/β</td><td>Liều mà tại đó thành phần tuyến tính bằng thành phần bậc hai</td></tr>
+      </table></div>
+      <div class="hinh">
+  <svg viewBox="0 0 540 270" role="img" aria-label="Hai đường cong sống sót: α/β = 10 Gy cong ít, α/β = 3 Gy cong nhiều">
+    <line x1="52" y1="14" x2="526" y2="14" stroke="#c5d0d3"/>
+    <text x="44" y="18" font-size="12" fill="#56666d" text-anchor="end">1</text>
+    <line x1="52" y1="68" x2="526" y2="68" stroke="#c5d0d3"/>
+    <text x="44" y="72" font-size="12" fill="#56666d" text-anchor="end">10^-1</text>
+    <line x1="52" y1="123" x2="526" y2="123" stroke="#c5d0d3"/>
+    <text x="44" y="127" font-size="12" fill="#56666d" text-anchor="end">10^-2</text>
+    <line x1="52" y1="178" x2="526" y2="178" stroke="#c5d0d3"/>
+    <text x="44" y="182" font-size="12" fill="#56666d" text-anchor="end">10^-3</text>
+    <line x1="52" y1="232" x2="526" y2="232" stroke="#c5d0d3"/>
+    <text x="44" y="236" font-size="12" fill="#56666d" text-anchor="end">10^-4</text>
+    <text x="52" y="248" font-size="12" fill="#56666d" text-anchor="middle">0</text>
+    <text x="147" y="248" font-size="12" fill="#56666d" text-anchor="middle">2</text>
+    <text x="242" y="248" font-size="12" fill="#56666d" text-anchor="middle">4</text>
+    <text x="336" y="248" font-size="12" fill="#56666d" text-anchor="middle">6</text>
+    <text x="431" y="248" font-size="12" fill="#56666d" text-anchor="middle">8</text>
+    <text x="526" y="248" font-size="12" fill="#56666d" text-anchor="middle">10</text>
+    <polyline points="52,14 76,16 99,19 123,22 147,25 170,29 194,32 218,36 242,41 265,45 289,50 313,54 336,59 360,65 384,70 408,76 431,82 455,88 479,95 502,102 526,109" fill="none" stroke="#b0325a" stroke-width="3"/>
+    <polyline points="52,14 76,17 99,20 123,25 147,30 170,36 194,42 218,50 242,58 265,67 289,77 313,88 336,99 360,111 384,124 408,138 431,153 455,168 479,184 502,201 526,219" fill="none" stroke="#1f7a4d" stroke-width="3"/>
+    <text x="346" y="71" font-size="13" fill="#b0325a">α/β = 10 Gy (u, mô sớm)</text>
+    <text x="204" y="156" font-size="13" fill="#1f7a4d">α/β = 3 Gy (mô muộn)</text>
+    <text x="270" y="266" font-size="12" fill="#56666d" text-anchor="middle">Liều D (Gy)</text>
+    <text x="4" y="18" font-size="12" fill="#56666d">Tỉ lệ sống sót</text>
+  </svg>
+      </div>
+      <p class="ghi-chu">Hình minh họa với α = 0,2 mỗi Gy. Trục dọc theo thang logarit.</p>
+      <p><b>Cách đọc hình:</b> đường α/β thấp (xanh lục) cong xuống nhanh hơn. Nghĩa là mô có α/β thấp, như các mô đáp ứng muộn, rất nhạy với liều mỗi buổi lớn. Đường α/β cao (hồng) thẳng hơn, ít nhạy với cỡ liều mỗi buổi.</p>
+    </section>
+
+    <!-- MỤC 2 -->
+    <section class="muc">
+      <h2>2. Mô đáp ứng sớm và mô đáp ứng muộn</h2>
+      <p>Mô đáp ứng sớm (da, niêm mạc, ruột) tăng sinh nhanh và biểu hiện tổn thương trong vài tuần. Mô đáp ứng muộn (tủy sống, thận, phổi, mạch máu) tăng sinh chậm, tổn thương xuất hiện sau nhiều tháng đến nhiều năm.</p>
+      <div class="bang-cuon"><table>
+        <tr><th>Nhóm</th><th>Ví dụ</th><th>α/β theo Hall</th><th>α/β theo Joiner</th></tr>
+        <tr><td>Mô đáp ứng sớm</td><td>Da, hỗng tràng, đại tràng</td><td>khoảng 6–13 Gy (thường nói gần 10 Gy)</td><td>7–20 Gy</td></tr>
+        <tr><td>Mô đáp ứng muộn</td><td>Tủy sống, thận, phổi, bàng quang</td><td>khoảng 1–7 Gy (thường nói gần 2 Gy)</td><td>0,5–6 Gy</td></tr>
+        <tr><td>Đa số khối u</td><td>Ung thư biểu mô đầu cổ, phổi</td><td>giống mô đáp ứng sớm</td><td>giống mô đáp ứng sớm</td></tr>
+        <tr><td>Một số u α/β thấp</td><td>Tuyến tiền liệt, vú, melanoma, sarcoma</td><td></td><td>có thể thấp bằng mô muộn</td></tr>
+      </table></div>
+      <p class="luu-y">Giá trị α/β thay đổi giữa các sách và giữa các nghiên cứu. Website dùng mặc định <b>3 Gy cho mô muộn</b> và <b>10 Gy cho mô bướu</b>, đúng với các ví dụ tính trong Hall (đơn vị Gy3 và Gy10). Bạn có thể đổi trong từng module.</p>
+    </section>
+
+    <!-- MỤC 3 -->
+    <section class="muc">
+      <h2>3. Năm chữ R trong xạ trị</h2>
+      <div class="bang-cuon"><table>
+        <tr><th>Chữ R</th><th>Ý nghĩa</th><th>Liên quan đến phân liều</th></tr>
+        <tr><td><b>Repair</b><br>sửa chữa</td><td>Mô lành sửa tổn thương dưới mức gây chết giữa các buổi xạ</td><td>Cần khoảng cách đủ dài giữa 2 buổi trong cùng ngày</td></tr>
+        <tr><td><b>Repopulation</b><br>tái quần thể</td><td>Tế bào sống sót nhân lên trong lúc điều trị</td><td>Kéo dài thời gian xạ làm giảm hiệu quả diệt u</td></tr>
+        <tr><td><b>Redistribution</b><br>phân bố lại (Hall gọi là reassortment)</td><td>Tế bào chuyển pha chu kỳ; pha G2/M nhạy xạ hơn pha S</td><td>Nhiều buổi nhỏ giúp bắt được nhiều tế bào ở pha nhạy</td></tr>
+        <tr><td><b>Reoxygenation</b><br>tái oxy hóa</td><td>Vùng thiếu oxy trong u dần được cấp oxy lại</td><td>Chia liều cho thời gian để tế bào thiếu oxy được oxy hóa</td></tr>
+        <tr><td><b>Radiosensitivity</b><br>nhạy xạ nội tại</td><td>Mỗi loại tế bào có độ nhạy khác nhau</td><td>Quyết định hệ số α của từng mô và từng loại u</td></tr>
+      </table></div>
+    </section>
+
+    <!-- MỤC 4 -->
+    <section class="muc">
+      <h2>4. Vì sao liều mỗi buổi nhỏ lại có lợi</h2>
+      <ol>
+        <li>Mô muộn có α/β thấp, nên đường sống sót cong nhiều. Giảm liều mỗi buổi làm tổn thương mô muộn giảm nhiều.</li>
+        <li>U thường có α/β cao, đường sống sót thẳng hơn. Giảm liều mỗi buổi chỉ làm hiệu quả diệt u giảm ít.</li>
+        <li>Vì vậy có thể tăng tổng liều để diệt u tốt hơn mà tổn thương mô muộn không tăng, hoặc giữ tổng liều để giảm biến chứng muộn.</li>
+      </ol>
+      <p><b>Khoảng cách giữa 2 buổi trong ngày:</b> mô lành cần thời gian sửa chữa. Hall dùng khoảng cách 6 giờ. Joiner khuyến nghị tối thiểu khoảng 8 giờ để sửa chữa hoàn toàn, và một số mô như tủy sống có thể cần lâu hơn.</p>
+      <p class="luu-y">Hyperfractionation chỉ có lợi khi mô muộn là mô giới hạn và u có α/β cao. Với u có α/β thấp (như tuyến tiền liệt, vú), chia nhỏ liều gần như không có lợi.</p>
+    </section>
+
+    <!-- MỤC 5 -->
+    <section class="muc">
+      <h2>5. BED và EQD2</h2>
+      <p>BED (liều hiệu quả sinh học) là thang chung để so sánh các phác đồ khác nhau:</p>
+      <p class="cong-thuc">BED = n · d · (1 + d / (α/β))</p>
+      <p>EQD2 là liều tương đương nếu chia 2 Gy mỗi buổi. Joiner khuyến nghị dùng EQD2 vì bác sĩ xạ trị quen với cỡ liều 2 Gy:</p>
+      <p class="cong-thuc">EQD2 = BED / (1 + 2 / (α/β))</p>
+      <p><b>Ví dụ (số liệu của Hall):</b> so sánh phác đồ A (35 buổi × 2 Gy = 70 Gy) với phác đồ B (70 buổi × 1,15 Gy = 80,5 Gy, 2 lần mỗi ngày).</p>
+      <div class="bang-cuon"><table>
+        <tr><th></th><th>BED mô muộn (α/β = 3)</th><th>BED mô bướu (α/β = 10)</th></tr>
+        <tr><td>A: 35 × 2 Gy</td><td>70 × (1 + 2/3) = 116,7 Gy</td><td>70 × (1 + 0,2) = 84,0 Gy</td></tr>
+        <tr><td>B: 70 × 1,15 Gy</td><td>80,5 × (1 + 1,15/3) = 111,4 Gy</td><td>80,5 × (1 + 0,115) = 89,8 Gy</td></tr>
+      </table></div>
+      <p>Nhận xét: phác đồ B có BED mô bướu cao hơn (89,8 so với 84,0) nhưng BED mô muộn thấp hơn (111,4 so với 116,7). Đó là lợi thế sinh học của hyperfractionation. Bạn sẽ tự tính lại ở Module 1.</p>
+    </section>
+
+    <!-- MỤC 6 -->
+    <section class="muc">
+      <h2>6. Hai điều chỉnh nâng cao</h2>
+      <h3>Tái sinh tế bào u (dùng trong Module 2)</h3>
+      <p class="cong-thuc">BED có tái sinh = BED − K · (T − Tk)</p>
+      <p>T là tổng thời gian điều trị (ngày). Tk là ngày bắt đầu tái sinh nhanh. K là lượng BED mất đi mỗi ngày. Chỉ trừ khi T lớn hơn Tk. Hall tính K = 0,693 / (α · Tpot) với α = 0,3 mỗi Gy và Tpot = 5 ngày, được K khoảng 0,46 Gy mỗi ngày, Tk = 21 ngày.</p>
+      <h3>Sửa chữa chưa hoàn toàn (tùy chọn nâng cao)</h3>
+      <p class="cong-thuc">BED = n · d · (1 + (1 + Hm) · d / (α/β))</p>
+      <p>Hm càng lớn khi khoảng cách giữa 2 buổi càng ngắn so với thời gian bán sửa chữa của mô. Với 2 buổi mỗi ngày: Hm = 2 mũ (−khoảng cách / T½).</p>
+    </section>
+
+    <!-- TÓM TẮT -->
+    <section class="tom-tat">
+      <h2>Tóm tắt 5 ý chính</h2>
+      <ol>
+        <li>Đường sống sót theo mô hình LQ có hai thành phần, α/β là liều mà hai thành phần bằng nhau.</li>
+        <li>Mô muộn có α/β thấp, u thường có α/β cao.</li>
+        <li>Liều mỗi buổi nhỏ bảo vệ mô muộn nhiều hơn so với u, nên có thể tăng tổng liều.</li>
+        <li>BED và EQD2 giúp so sánh các phác đồ khác nhau.</li>
+        <li>Cần khoảng cách đủ dài giữa 2 buổi trong ngày, và thời gian điều trị không nên kéo dài vì u tái sinh.</li>
+      </ol>
+    </section>
+
+    <p class="nguon">Nguồn: Hall &amp; Giaccia, <i>Radiobiology for the Radiologist</i> (2018), chương 23 (trang PDF 760, 774–777). Joiner &amp; van der Kogel, <i>Basic Clinical Radiobiology</i> (5th ed.), mục 9.5–9.8 (trang PDF 113–115) và 10.6 (trang PDF 127–128).</p>
+
+    <div class="dieu-huong">
+      <a class="nut" href="index.html">Trang chủ</a>
+      <a class="nut" href="module1.html">Module 1</a>
+    </div>
+
+  </main>
+
+  <footer>
+    Nhóm 5 | Môn Sinh học bức xạ | Giảng viên ... | 2026
+  </footer>
+
+</body>
+</html>
