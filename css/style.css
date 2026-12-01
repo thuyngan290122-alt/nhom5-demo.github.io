@@ -1,114 +1,99 @@
-/* =====================================================
-   style.css: giao diện cho trang chủ
-   Cấu trúc: viết lần lượt từ trên xuống, giống thứ tự trên trang
-   ===================================================== */
-
-/* ---------- 1. MÀU SẮC VÀ CÀI ĐẶT CHUNG ---------- */
-/* :root là nơi khai báo "biến". Muốn đổi màu cả trang, chỉ cần sửa ở đây. */
 :root {
-  --nen-trang: #f4f7f6;     /* màu nền cả trang (xám rất nhạt) */
-  --chu: #14232b;           /* màu chữ chính (gần đen) */
-  --chu-mo: #56666d;        /* màu chữ phụ (xám) */
-  --xanh: #0e5a63;          /* màu nhấn: nút, liên kết */
-  --xanh-nhat: #e8f0f1;     /* nền nhạt cho công thức */
-  --vien: #c5d0d3;          /* màu đường viền */
+  --nen-trang: #f4f7f6;
+  --chu: #14232b;
+  --chu-mo: #56666d;
+  --xanh: #0e5a63;
+  --xanh-nhat: #e8f0f1;
+  --vien: #c5d0d3;
   --trang: #ffffff;
-  /* Phông chữ hỗ trợ đầy đủ dấu tiếng Việt. Không dùng Georgia vì thiếu một số dấu. */
-  --font: system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
-  --font-ct: "Cambria Math", "Times New Roman", "Noto Serif", serif;
 }
 
-/* Dấu * là mọi phần tử. box-sizing giúp width tính cả viền và khoảng đệm, dễ canh hơn. */
 * { box-sizing: border-box; }
 
-/* ---------- 2. CHỮ VÀ NỀN TOÀN TRANG ---------- */
 body {
-  margin: 0;                              /* bỏ lề mặc định của trình duyệt */
-  background: var(--nen-trang);           /* var(...) là dùng lại biến đã khai báo */
+  margin: 0;
+  background: var(--nen-trang);
   color: var(--chu);
-  font-family: var(--font);               /* danh sách phông: thử từ trái sang phải */
+  font-family: system-ui, "Segoe UI", Arial, sans-serif;
   font-size: 16px;
-  line-height: 1.6;                       /* khoảng cách dòng, giúp dễ đọc */
+  line-height: 1.6;
 }
 h1, h2, h3 {
-  font-family: var(--font);
-  font-weight: 700;
+  font-family: Georgia, "Times New Roman", serif;
   line-height: 1.25;
   margin: 0 0 .5rem;
 }
 a { color: var(--xanh); }
 
-/* ---------- 3. THANH MENU ---------- */
+/* Thanh menu */
 header {
   background: var(--trang);
   border-bottom: 1px solid var(--vien);
 }
 .menu {
-  max-width: 1080px;          /* trang không rộng quá 1080px, đẹp hơn trên màn hình lớn */
-  margin: 0 auto;             /* auto hai bên = canh giữa */
-  padding: .8rem 1rem;        /* khoảng đệm bên trong: trên-dưới .8rem, trái-phải 1rem */
-  display: flex;              /* flex: xếp các phần tử thành một hàng ngang */
-  flex-wrap: wrap;            /* hết chỗ thì xuống dòng (cần cho điện thoại) */
-  align-items: center;        /* canh giữa theo chiều dọc */
-  gap: .3rem 1.2rem;          /* khoảng cách giữa các mục: dọc .3rem, ngang 1.2rem */
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: .8rem 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .3rem 1.2rem;
 }
 .menu a {
-  text-decoration: none;      /* bỏ gạch chân mặc định */
+  text-decoration: none;
   color: var(--chu-mo);
-  border-bottom: 2px solid transparent;   /* viền dưới trong suốt, để khi chọn không bị giật */
+  border-bottom: 2px solid transparent;
 }
-.menu a:hover { color: var(--xanh); }     /* :hover = khi rê chuột vào */
-.menu a[aria-current="page"] {            /* mục của trang đang xem */
+.menu a:hover { color: var(--xanh); }
+.menu a[aria-current="page"] {
   color: var(--xanh);
   font-weight: 600;
-  border-bottom-color: var(--xanh);       /* hiện gạch chân màu xanh */
+  border-bottom-color: var(--xanh);
 }
 .menu .logo {
-  margin-right: auto;         /* đẩy các mục còn lại sang sát bên phải */
+  margin-right: auto;
   color: var(--chu);
-  font-family: var(--font);
+  font-family: Georgia, serif;
   font-weight: 700;
   font-size: 1.15rem;
 }
 
-/* ---------- 4. NỘI DUNG CHÍNH VÀ KHỐI CHÀO ---------- */
+/* Nội dung chính và khối chào */
 main {
   max-width: 1080px;
   margin: 0 auto;
   padding: 1.5rem 1rem 3rem;
 }
 .hero {
-  text-align: center;         /* canh giữa chữ */
+  text-align: center;
   padding: 2.5rem 1rem;
 }
 .hero h1 { font-size: 2.4rem; }
 .hero p  { color: var(--chu-mo); font-size: 1.1rem; margin-bottom: 1.2rem; }
 
-.nut {                        /* nút bấm */
+.nut {
   display: inline-block;
   background: var(--xanh);
   color: #fff;
   padding: .7rem 1.6rem;
-  border-radius: 6px;         /* bo góc */
+  border-radius: 6px;
   text-decoration: none;
   font-weight: 600;
 }
-.nut:hover { background: #0a444b; }       /* đậm hơn khi rê chuột */
+.nut:hover { background: #0a444b; }
 
-/* ---------- 5. BỐN THẺ MODULE ---------- */
+/* Bốn thẻ module */
 .the-module {
-  display: grid;              /* grid: chia thành lưới */
-  /* auto-fit + minmax: mỗi cột rộng tối thiểu 220px, đủ chỗ thì xếp nhiều cột,
-     màn hình hẹp thì tự giảm số cột. Không cần viết riêng cho điện thoại. */
+  display: grid;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 1rem;                  /* khoảng cách giữa các thẻ */
+  gap: 1rem;
   margin: 1.5rem 0;
 }
 .the {
   display: block;
   background: var(--trang);
   border: 1px solid var(--vien);
-  border-top: 4px solid var(--xanh);      /* viền trên dày, màu xanh để nổi bật */
+  border-top: 4px solid var(--xanh);
   border-radius: 6px;
   padding: 1rem;
   color: var(--chu);
@@ -119,12 +104,12 @@ main {
 .icon {
   width: 44px;
   height: 44px;
-  fill: none;                 /* icon chỉ vẽ nét, không tô */
-  stroke: var(--xanh);        /* màu nét */
-  stroke-width: 2.6;          /* độ dày nét */
+  fill: none;
+  stroke: var(--xanh);
+  stroke-width: 2.6;
   margin-bottom: .4rem;
 }
-.mo {                         /* chữ "Mở" giống một nút nhỏ */
+.mo {
   display: inline-block;
   border: 1px solid var(--xanh);
   color: var(--xanh);
@@ -132,7 +117,7 @@ main {
   border-radius: 6px;
 }
 
-/* ---------- 6. BA KHỐI GIỚI THIỆU ---------- */
+/* Ba khối giới thiệu */
 .gioi-thieu {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -144,18 +129,18 @@ main {
   border-radius: 6px;
   padding: 1rem 1.2rem;
 }
-.cong-thuc {                  /* khung công thức nổi bật */
-  font-family: var(--font-ct);
-  font-size: 1.2rem;
+.cong-thuc {
+  font-family: Georgia, serif;
+  font-size: 1.15rem;
   background: var(--xanh-nhat);
   border-left: 5px solid var(--xanh);
   padding: .6rem .9rem;
   margin: .5rem 0;
-  overflow-x: auto;           /* công thức dài thì cuộn ngang, không vỡ khung */
+  overflow-x: auto;
 }
 .ghi-chu { color: var(--chu-mo); font-size: .92rem; margin: 0; }
 
-/* ---------- 7. CHÂN TRANG ---------- */
+/* Chân trang */
 footer {
   background: var(--trang);
   border-top: 1px solid var(--vien);
@@ -165,69 +150,9 @@ footer {
   font-size: .9rem;
 }
 
-/* ---------- 8. DÙNG ĐƯỢC TRÊN ĐIỆN THOẠI ---------- */
-/* @media: chỉ áp dụng khi màn hình rộng tối đa 600px (điện thoại). */
+/* Điện thoại */
 @media (max-width: 600px) {
-  .hero h1 { font-size: 1.8rem; }         /* thu nhỏ tiêu đề cho vừa màn hình */
+  .hero h1 { font-size: 1.8rem; }
 }
 
-/* Khi dùng bàn phím (phím Tab), viền xanh to cho biết đang chọn mục nào. */
 :focus-visible { outline: 3px solid var(--xanh); outline-offset: 2px; }
-
-/* ================= BỔ SUNG CHO CÁC TRANG BÀI HỌC ================= */
-sub, sup { line-height: 0; }
-.bai h1 { font-size: 2rem; }
-.bai h2 { font-size: 1.4rem; }
-.bai h3 { font-size: 1.1rem; margin-top: 1.2rem; }
-.bai p, .bai li { max-width: 75ch; }
-.bai ul, .bai ol { padding-left: 1.3rem; }
-
-.muc {
-  background: var(--trang);
-  border: 1px solid var(--vien);
-  border-radius: 6px;
-  padding: 1rem 1.3rem;
-  margin-top: 1.2rem;
-}
-.muc h2 { margin-top: 0; }
-
-/* Bảng: có kẻ đủ đường viền, dòng tiêu đề tô màu */
-.bang-cuon { overflow-x: auto; margin: .6rem 0; }
-table {
-  border-collapse: collapse;
-  width: 100%;
-  background: var(--trang);
-  font-size: .95rem;
-}
-th, td {
-  border: 1px solid #9fb0b5;
-  padding: .55rem .75rem;
-  text-align: left;
-  vertical-align: top;
-}
-th { background: var(--xanh-nhat); }
-tr:nth-child(even) td { background: #f8fbfb; }
-
-.hinh { margin: 1rem 0; }
-.hinh svg { width: 100%; height: auto; max-width: 620px; font-family: var(--font); }
-
-.tom-tat {
-  background: var(--xanh-nhat);
-  border-left: 5px solid var(--xanh);
-  padding: .8rem 1.2rem;
-  margin-top: 1.5rem;
-}
-.luu-y {
-  background: #fff7e0;
-  border: 1px solid #e3c36b;
-  border-radius: 6px;
-  padding: .7rem 1rem;
-  margin: 1rem 0;
-  font-size: .95rem;
-}
-.nguon { color: var(--chu-mo); font-size: .9rem; }
-.dieu-huong {
-  display: flex;
-  justify-content: space-between;
-  margin-top: 2rem;
-}
