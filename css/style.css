@@ -156,3 +156,56 @@ footer {
 }
 
 :focus-visible { outline: 3px solid var(--xanh); outline-offset: 2px; }
+/* ===== BỔ SUNG CHO CÁC TRANG BÀI HỌC ===== */
+.bai h1 { font-size: 2rem; }
+.bai h2 { font-size: 1.4rem; }
+.bai p, .bai li { max-width: 75ch; }
+.bai ul, .bai ol { padding-left: 1.3rem; }
+
+.muc {
+  background: var(--trang);
+  border: 1px solid var(--vien);
+  border-radius: 6px;
+  padding: 1rem 1.3rem;
+  margin-top: 1.2rem;
+}
+.muc h2 { margin-top: 0; }
+
+.bang-cuon { overflow-x: auto; }
+table {
+  border-collapse: collapse;
+  width: 100%;
+  background: var(--trang);
+  font-size: .95rem;
+}
+th, td {
+  border: 1px solid var(--vien);
+  padding: .5rem .7rem;
+  text-align: left;
+  vertical-align: top;
+}
+th { background: var(--xanh-nhat); }
+
+.hinh { margin: 1rem 0; }
+.hinh svg { width: 100%; height: auto; max-width: 560px; }
+
+.tom-tat {
+  background: var(--xanh-nhat);
+  border-left: 5px solid var(--xanh);
+  padding: .8rem 1.2rem;
+  margin-top: 1.5rem;
+}
+.luu-y {
+  background: #fff7e0;
+  border: 1px solid #e3c36b;
+  border-radius: 6px;
+  padding: .7rem 1rem;
+  margin: 1rem 0;
+  font-size: .95rem;
+}
+.nguon { color: var(--chu-mo); font-size: .9rem; }
+.dieu-huong {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 2rem;
+}
