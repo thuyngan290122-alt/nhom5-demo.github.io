@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lý thuyết | Nhóm 5</title>
+  <!-- Toàn bộ giao diện nằm ngay trong file này nên không cần file style.css -->
+  <style>
+/* =====================================================
+   style.css: giao diện cho trang chủ
+   Cấu trúc: viết lần lượt từ trên xuống, giống thứ tự trên trang
+   ===================================================== */
+
+/* ---------- 1. MÀU SẮC VÀ CÀI ĐẶT CHUNG ---------- */
+/* :root là nơi khai báo "biến". Muốn đổi màu cả trang, chỉ cần sửa ở đây. */
+:root {
+  --nen-trang: #f4f7f6;     /* màu nền cả trang (xám rất nhạt) */
+  --chu: #14232b;           /* màu chữ chính (gần đen) */
+  --chu-mo: #56666d;        /* màu chữ phụ (xám) */
+  --xanh: #0e5a63;          /* màu nhấn: nút, liên kết */
+  --xanh-nhat: #e8f0f1;     /* nền nhạt cho công thức */
+  --vien: #c5d0d3;          /* màu đường viền */
+  --trang: #ffffff;
+  /* Phông chữ hỗ trợ đầy đủ dấu tiếng Việt. Không dùng Georgia vì thiếu một số dấu. */
+  --font: system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --font-ct: "Cambria Math", "Times New Roman", "Noto Serif", serif;
+}
+
+/* Dấu * là mọi phần tử. box-sizing giúp width tính cả viền và khoảng đệm, dễ canh hơn. */
+* { box-sizing: border-box; }
+
+/* ---------- 2. CHỮ VÀ NỀN TOÀN TRANG ---------- */
+body {
+  margin: 0;                              /* bỏ lề mặc định của trình duyệt */
+  background: var(--nen-trang);           /* var(...) là dùng lại biến đã khai báo */
+  color: var(--chu);
+  font-family: var(--font);               /* danh sách phông: thử từ trái sang phải */
+  font-size: 16px;
+  line-height: 1.6;                       /* khoảng cách dòng, giúp dễ đọc */
+}
+h1, h2, h3 {
+  font-family: var(--font);
+  font-weight: 700;
+  line-height: 1.25;
+  margin: 0 0 .5rem;
+}
+a { color: var(--xanh); }
+
+/* ---------- 3. THANH MENU ---------- */
+header {
+  background: var(--trang);
+  border-bottom: 1px solid var(--vien);
+}
+.menu {
+  max-width: 1080px;          /* trang không rộng quá 1080px, đẹp hơn trên màn hình lớn */
+  margin: 0 auto;             /* auto hai bên = canh giữa */
+  padding: .8rem 1rem;        /* khoảng đệm bên trong: trên-dưới .8rem, trái-phải 1rem */
+  display: flex;              /* flex: xếp các phần tử thành một hàng ngang */
+  flex-wrap: wrap;            /* hết chỗ thì xuống dòng (cần cho điện thoại) */
+  align-items: center;        /* canh giữa theo chiều dọc */
+  gap: .3rem 1.2rem;          /* khoảng cách giữa các mục: dọc .3rem, ngang 1.2rem */
+}
+.menu a {
+  text-decoration: none;      /* bỏ gạch chân mặc định */
+  color: var(--chu-mo);
+  border-bottom: 2px solid transparent;   /* viền dưới trong suốt, để khi chọn không bị giật */
+}
+.menu a:hover { color: var(--xanh); }     /* :hover = khi rê chuột vào */
+.menu a[aria-current="page"] {            /* mục của trang đang xem */
+  color: var(--xanh);
+  font-weight: 600;
+  border-bottom-color: var(--xanh);       /* hiện gạch chân màu xanh */
+}
+.menu .logo {
+  margin-right: auto;         /* đẩy các mục còn lại sang sát bên phải */
+  color: var(--chu);
+  font-family: var(--font);
+  font-weight: 700;
+  font-size: 1.15rem;
+}
+
+/* ---------- 4. NỘI DUNG CHÍNH VÀ KHỐI CHÀO ---------- */
+main {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 1.5rem 1rem 3rem;
+}
+.hero {
+  text-align: center;         /* canh giữa chữ */
+  padding: 2.5rem 1rem;
+}
+.hero h1 { font-size: 2.4rem; }
+.hero p  { color: var(--chu-mo); font-size: 1.1rem; margin-bottom: 1.2rem; }
+
+.nut {                        /* nút bấm */
+  display: inline-block;
+  background: var(--xanh);
+  color: #fff;
+  padding: .7rem 1.6rem;
+  border-radius: 6px;         /* bo góc */
+  text-decoration: none;
+  font-weight: 600;
+}
+.nut:hover { background: #0a444b; }       /* đậm hơn khi rê chuột */
+
+/* ---------- 5. BỐN THẺ MODULE ---------- */
+.the-module {
+  display: grid;              /* grid: chia thành lưới */
+  /* auto-fit + minmax: mỗi cột rộng tối thiểu 220px, đủ chỗ thì xếp nhiều cột,
+     màn hình hẹp thì tự giảm số cột. Không cần viết riêng cho điện thoại. */
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;                  /* khoảng cách giữa các thẻ */
+  margin: 1.5rem 0;
+}
+.the {
+  display: block;
+  background: var(--trang);
+  border: 1px solid var(--vien);
+  border-top: 4px solid var(--xanh);      /* viền trên dày, màu xanh để nổi bật */
+  border-radius: 6px;
+  padding: 1rem;
+  color: var(--chu);
+  text-decoration: none;
+}
+.the:hover { background: var(--xanh-nhat); }
+.the p { color: var(--chu-mo); margin: .3rem 0 .8rem; }
+.icon {
+  width: 44px;
+  height: 44px;
+  fill: none;                 /* icon chỉ vẽ nét, không tô */
+  stroke: var(--xanh);        /* màu nét */
+  stroke-width: 2.6;          /* độ dày nét */
+  margin-bottom: .4rem;
+}
+.mo {                         /* chữ "Mở" giống một nút nhỏ */
+  display: inline-block;
+  border: 1px solid var(--xanh);
+  color: var(--xanh);
+  padding: .3rem .9rem;
+  border-radius: 6px;
+}
+
+/* ---------- 6. BA KHỐI GIỚI THIỆU ---------- */
+.gioi-thieu {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1rem;
+}
+.khung {
+  background: var(--trang);
+  border: 1px solid var(--vien);
+  border-radius: 6px;
+  padding: 1rem 1.2rem;
+}
+.cong-thuc {                  /* khung công thức nổi bật */
+  font-family: var(--font-ct);
+  font-size: 1.2rem;
+  background: var(--xanh-nhat);
+  border-left: 5px solid var(--xanh);
+  padding: .6rem .9rem;
+  margin: .5rem 0;
+  overflow-x: auto;           /* công thức dài thì cuộn ngang, không vỡ khung */
+}
+.ghi-chu { color: var(--chu-mo); font-size: .92rem; margin: 0; }
+
+/* ---------- 7. CHÂN TRANG ---------- */
+footer {
+  background: var(--trang);
+  border-top: 1px solid var(--vien);
+  text-align: center;
+  padding: 1rem;
+  color: var(--chu-mo);
+  font-size: .9rem;
+}
+
+/* ---------- 8. DÙNG ĐƯỢC TRÊN ĐIỆN THOẠI ---------- */
+/* @media: chỉ áp dụng khi màn hình rộng tối đa 600px (điện thoại). */
+@media (max-width: 600px) {
+  .hero h1 { font-size: 1.8rem; }         /* thu nhỏ tiêu đề cho vừa màn hình */
+}
+
+/* Khi dùng bàn phím (phím Tab), viền xanh to cho biết đang chọn mục nào. */
+:focus-visible { outline: 3px solid var(--xanh); outline-offset: 2px; }
+
+/* ================= BỔ SUNG CHO CÁC TRANG BÀI HỌC ================= */
+sub, sup { line-height: 0; }
+.bai h1 { font-size: 2rem; }
+.bai h2 { font-size: 1.4rem; }
+.bai h3 { font-size: 1.1rem; margin-top: 1.2rem; }
+.bai p, .bai li { max-width: 75ch; }
+.bai ul, .bai ol { padding-left: 1.3rem; }
+
+.muc {
+  background: var(--trang);
+  border: 1px solid var(--vien);
+  border-radius: 6px;
+  padding: 1rem 1.3rem;
+  margin-top: 1.2rem;
+}
+.muc h2 { margin-top: 0; }
+
+/* Bảng: có kẻ đủ đường viền, dòng tiêu đề tô màu */
+.bang-cuon { overflow-x: auto; margin: .6rem 0; }
+table {
+  border-collapse: collapse;
+  width: 100%;
+  background: var(--trang);
+  font-size: .95rem;
+}
+th, td {
+  border: 1px solid #9fb0b5;
+  padding: .55rem .75rem;
+  text-align: left;
+  vertical-align: top;
+}
+th { background: var(--xanh-nhat); }
+tr:nth-child(even) td { background: #f8fbfb; }
+
+.hinh { margin: 1rem 0; }
+.hinh svg { width: 100%; height: auto; max-width: 620px; font-family: var(--font); }
+
+.tom-tat {
+  background: var(--xanh-nhat);
+  border-left: 5px solid var(--xanh);
+  padding: .8rem 1.2rem;
+  margin-top: 1.5rem;
+}
+.luu-y {
+  background: #fff7e0;
+  border: 1px solid #e3c36b;
+  border-radius: 6px;
+  padding: .7rem 1rem;
+  margin: 1rem 0;
+  font-size: .95rem;
+}
+.nguon { color: var(--chu-mo); font-size: .9rem; }
+.dieu-huong {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 2rem;
+}
+
+/* ===== CÔNG THỨC TOÁN HỌC (MathML) ===== */
+math { font-family: "Cambria Math", "STIX Two Math", "Latin Modern Math", "Noto Sans Math", "Times New Roman", serif; font-size: 1.45rem; }
+.cong-thuc { text-align: center; padding: .8rem 1rem; }
+.cong-thuc math { margin: 0; }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <nav class="menu">
+      <a class="logo" href="index.html">Nhóm 5</a>
+      <a href="index.html">Trang chủ</a>
+      <a href="ly-thuyet.html" aria-current="page">Lý thuyết</a>
+      <a href="module1.html">Module 1</a>
+      <a href="module2.html">Module 2</a>
+      <a href="module3.html">Module 3</a>
+      <a href="module4.html">Module 4</a>
+      <a href="bang-chung.html">Bằng chứng</a>
+      <a href="tai-lieu.html">Tài liệu</a>
+      <a href="thanh-vien.html">Thành viên</a>
+    </nav>
+  </header>
+
+  <main class="bai">
+
+    <h1>Cơ sở lý thuyết</h1>
+    <p>Trang này giải thích nền tảng sinh học bức xạ của hyperfractionation: vì sao chia liều thành nhiều buổi nhỏ lại có lợi, và các công thức dùng trong 4 module.</p>
+
+    <!-- MỤC 1 -->
+    <section class="muc">
+      <h2>1. Mô hình tuyến tính–bậc hai (LQ)</h2>
+      <p>Tỉ lệ tế bào còn sống sau một liều xạ D được mô tả bằng công thức:</p>
+      <div class="cong-thuc"><math display="block"><mi>S</mi><mo>=</mo><msup><mi>e</mi><mrow><mo>−</mo><mi>α</mi><mi>D</mi><mo>−</mo><mi>β</mi><msup><mi>D</mi><mn>2</mn></msup></mrow></msup></math></div>
+      <div class="bang-cuon"><table>
+        <tr><th>Ký hiệu</th><th>Ý nghĩa</th></tr>
+        <tr><td>S</td><td>Tỉ lệ tế bào sống sót</td></tr>
+        <tr><td>D</td><td>Liều xạ (Gy)</td></tr>
+        <tr><td>α</td><td>Thành phần tuyến tính: tổn thương gây chết ngay trong một lần bức xạ, không sửa được</td></tr>
+        <tr><td>β</td><td>Thành phần bậc hai: tổn thương tích lũy từ hai sự kiện, tăng nhanh theo bình phương liều</td></tr>
+        <tr><td>α/β</td><td>Liều mà tại đó thành phần tuyến tính bằng thành phần bậc hai</td></tr>
+      </table></div>
+      <div class="hinh">
+  <svg viewBox="0 0 620 360" role="img" aria-label="Hai đường cong sống sót: đường α/β = 10 Gy cong ít, đường α/β = 3 Gy cong nhiều">
+    <text x="70" y="22" font-size="13" fill="#14232b" font-weight="600">Tỉ lệ tế bào sống sót (thang logarit)</text>
+    <line x1="70" y1="46" x2="596" y2="46" stroke="#d5dde0"/>
+    <text x="60" y="50" font-size="13" fill="#56666d" text-anchor="end">1</text>
+    <line x1="70" y1="108" x2="596" y2="108" stroke="#d5dde0"/>
+    <text x="60" y="112" font-size="13" fill="#56666d" text-anchor="end">10<tspan dy="-6" font-size="10">−1</tspan></text>
+    <line x1="70" y1="171" x2="596" y2="171" stroke="#d5dde0"/>
+    <text x="60" y="175" font-size="13" fill="#56666d" text-anchor="end">10<tspan dy="-6" font-size="10">−2</tspan></text>
+    <line x1="70" y1="234" x2="596" y2="234" stroke="#d5dde0"/>
+    <text x="60" y="238" font-size="13" fill="#56666d" text-anchor="end">10<tspan dy="-6" font-size="10">−3</tspan></text>
+    <line x1="70" y1="296" x2="596" y2="296" stroke="#d5dde0"/>
+    <text x="60" y="300" font-size="13" fill="#56666d" text-anchor="end">10<tspan dy="-6" font-size="10">−4</tspan></text>
+    <text x="70" y="316" font-size="13" fill="#56666d" text-anchor="middle">0</text>
+    <text x="175" y="316" font-size="13" fill="#56666d" text-anchor="middle">2</text>
+    <text x="280" y="316" font-size="13" fill="#56666d" text-anchor="middle">4</text>
+    <text x="386" y="316" font-size="13" fill="#56666d" text-anchor="middle">6</text>
+    <text x="491" y="316" font-size="13" fill="#56666d" text-anchor="middle">8</text>
+    <text x="596" y="316" font-size="13" fill="#56666d" text-anchor="middle">10</text>
+    <line x1="70" y1="46" x2="70" y2="296" stroke="#56666d"/>
+    <line x1="70" y1="296" x2="596" y2="296" stroke="#56666d"/>
+    <polyline points="70,46 96,49 123,52 149,55 175,59 202,63 228,67 254,72 280,76 307,81 333,87 359,92 386,98 412,104 438,111 464,117 491,124 517,131 543,139 570,147 596,155" fill="none" stroke="#b0325a" stroke-width="3"/>
+    <polyline points="70,46 96,49 123,53 149,58 175,64 202,71 228,79 254,87 280,97 307,107 333,118 359,131 386,144 412,158 438,173 464,189 491,205 517,223 543,241 570,261 596,281" fill="none" stroke="#1f7a4d" stroke-width="3"/>
+    <rect x="84" y="204" width="256" height="78" fill="#ffffff" stroke="#c5d0d3"/>
+    <line x1="96" y1="228" x2="126" y2="228" stroke="#b0325a" stroke-width="3"/>
+    <text x="134" y="232" font-size="13" fill="#14232b">α/β = 10 Gy (u, mô đáp ứng sớm)</text>
+    <line x1="96" y1="260" x2="126" y2="260" stroke="#1f7a4d" stroke-width="3"/>
+    <text x="134" y="264" font-size="13" fill="#14232b">α/β = 3 Gy (mô đáp ứng muộn)</text>
+    <text x="333" y="348" font-size="13" fill="#14232b" font-weight="600" text-anchor="middle">Liều D (Gy)</text>
+  </svg>
+      </div>
+      <p class="ghi-chu">Hình minh họa với α = 0,2 mỗi Gy. Mỗi vạch ngang trên trục dọc ứng với tỉ lệ sống sót giảm 10 lần.</p>
+      <p><b>Cách đọc hình:</b> đường α/β thấp (xanh lục) cong xuống nhanh hơn. Nghĩa là mô có α/β thấp, như các mô đáp ứng muộn, rất nhạy với liều mỗi buổi lớn. Đường α/β cao (hồng) thẳng hơn, ít nhạy với cỡ liều mỗi buổi.</p>
+    </section>
+
+    <!-- MỤC 2 -->
+    <section class="muc">
+      <h2>2. Mô đáp ứng sớm và mô đáp ứng muộn</h2>
+      <p>Mô đáp ứng sớm (da, niêm mạc, ruột) tăng sinh nhanh và biểu hiện tổn thương trong vài tuần. Mô đáp ứng muộn (tủy sống, thận, phổi, mạch máu) tăng sinh chậm, tổn thương xuất hiện sau nhiều tháng đến nhiều năm.</p>
+      <h3>Mô lành</h3>
+      <div class="bang-cuon"><table>
+        <tr><th>Nhóm mô</th><th>Ví dụ</th><th>α/β theo Hall (Bảng 23.1)</th><th>α/β theo Joiner (mục 9.5)</th></tr>
+        <tr><td>Mô đáp ứng sớm</td><td>Da, hỗng tràng, đại tràng</td><td>Khoảng 6–13 Gy, thường nói gần 10 Gy</td><td>7–20 Gy</td></tr>
+        <tr><td>Mô đáp ứng muộn</td><td>Tủy sống, thận, phổi, bàng quang</td><td>Khoảng 1–7 Gy, thường nói gần 2 Gy</td><td>0,5–6 Gy</td></tr>
+      </table></div>
+      <h3>Khối u</h3>
+      <div class="bang-cuon"><table>
+        <tr><th>Loại u</th><th>Ví dụ</th><th>α/β thường dùng</th><th>Hệ quả với phân liều</th></tr>
+        <tr><td>Đa số u</td><td>Ung thư biểu mô đầu cổ, phổi</td><td>Khoảng 10 Gy, giống mô đáp ứng sớm (Hall dùng 10 Gy trong các ví dụ tính)</td><td>Chia nhỏ liều có lợi khi mô muộn là mô giới hạn</td></tr>
+        <tr><td>U có α/β thấp</td><td>Tuyến tiền liệt, vú, melanoma, sarcoma</td><td>Thấp hơn, có thể gần với mô đáp ứng muộn (Joiner)</td><td>Chia nhỏ liều gần như không có lợi</td></tr>
+      </table></div>
+      <p class="luu-y">Giá trị α/β thay đổi giữa các sách và giữa các nghiên cứu. Website dùng mặc định <b>3 Gy cho mô muộn</b> và <b>10 Gy cho mô bướu</b>, đúng với các ví dụ tính trong Hall (đơn vị Gy<sub>3</sub> và Gy<sub>10</sub>). Bạn có thể đổi trong từng module.</p>
+    </section>
+
+    <!-- MỤC 3 -->
+    <section class="muc">
+      <h2>3. Năm chữ R trong xạ trị</h2>
+      <div class="bang-cuon"><table>
+        <tr><th>Chữ R</th><th>Ý nghĩa</th><th>Liên quan đến phân liều</th></tr>
+        <tr><td><b>Repair</b><br>sửa chữa</td><td>Mô lành sửa tổn thương dưới mức gây chết giữa các buổi xạ</td><td>Cần khoảng cách đủ dài giữa 2 buổi trong cùng ngày</td></tr>
+        <tr><td><b>Repopulation</b><br>tái quần thể</td><td>Tế bào sống sót nhân lên trong lúc điều trị</td><td>Kéo dài thời gian xạ làm giảm hiệu quả diệt u</td></tr>
+        <tr><td><b>Redistribution</b><br>phân bố lại (Hall gọi là reassortment)</td><td>Tế bào chuyển pha chu kỳ; pha G2/M nhạy xạ hơn pha S</td><td>Nhiều buổi nhỏ giúp bắt được nhiều tế bào ở pha nhạy</td></tr>
+        <tr><td><b>Reoxygenation</b><br>tái oxy hóa</td><td>Vùng thiếu oxy trong u dần được cấp oxy lại</td><td>Chia liều cho thời gian để tế bào thiếu oxy được oxy hóa</td></tr>
+        <tr><td><b>Radiosensitivity</b><br>nhạy xạ nội tại</td><td>Mỗi loại tế bào có độ nhạy khác nhau</td><td>Quyết định hệ số α của từng mô và từng loại u</td></tr>
+      </table></div>
+    </section>
+
+    <!-- MỤC 4 -->
+    <section class="muc">
+      <h2>4. Vì sao liều mỗi buổi nhỏ lại có lợi</h2>
+      <ol>
+        <li>Mô muộn có α/β thấp, nên đường sống sót cong nhiều. Giảm liều mỗi buổi làm tổn thương mô muộn giảm nhiều.</li>
+        <li>U thường có α/β cao, đường sống sót thẳng hơn. Giảm liều mỗi buổi chỉ làm hiệu quả diệt u giảm ít.</li>
+        <li>Vì vậy có thể tăng tổng liều để diệt u tốt hơn mà tổn thương mô muộn không tăng, hoặc giữ tổng liều để giảm biến chứng muộn.</li>
+      </ol>
+      <p><b>Khoảng cách giữa 2 buổi trong ngày:</b> mô lành cần thời gian sửa chữa. Hall dùng khoảng cách 6 giờ. Joiner khuyến nghị tối thiểu khoảng 8 giờ để sửa chữa hoàn toàn, và một số mô như tủy sống có thể cần lâu hơn.</p>
+      <p class="luu-y">Hyperfractionation chỉ có lợi khi mô muộn là mô giới hạn và u có α/β cao. Với u có α/β thấp (như tuyến tiền liệt, vú), chia nhỏ liều gần như không có lợi.</p>
+    </section>
+
+    <!-- MỤC 5 -->
+    <section class="muc">
+      <h2>5. BED và EQD2</h2>
+      <p>BED (liều hiệu quả sinh học) là thang chung để so sánh các phác đồ khác nhau:</p>
+      <div class="cong-thuc"><math display="block"><mi mathvariant="normal">BED</mi><mo>=</mo><mi>n</mi><mo>⋅</mo><mi>d</mi><mo>⋅</mo><mrow><mo>(</mo><mn>1</mn><mo>+</mo><mfrac><mi>d</mi><mrow><mi>α</mi><mo>/</mo><mi>β</mi></mrow></mfrac><mo>)</mo></mrow></math></div>
+      <p>EQD2 là liều tương đương nếu chia 2 Gy mỗi buổi. Joiner khuyến nghị dùng EQD2 vì bác sĩ xạ trị quen với cỡ liều 2 Gy:</p>
+      <div class="cong-thuc"><math display="block"><mi mathvariant="normal">EQD2</mi><mo>=</mo><mfrac><mi mathvariant="normal">BED</mi><mrow><mn>1</mn><mo>+</mo><mfrac><mn>2</mn><mrow><mi>α</mi><mo>/</mo><mi>β</mi></mrow></mfrac></mrow></mfrac></math></div>
+      <p><b>Ví dụ (số liệu của Hall):</b> so sánh phác đồ A (35 buổi × 2 Gy = 70 Gy) với phác đồ B (70 buổi × 1,15 Gy = 80,5 Gy, 2 lần mỗi ngày).</p>
+      <div class="bang-cuon"><table>
+        <tr><th>Phác đồ</th><th>BED mô muộn (α/β = 3)</th><th>BED mô bướu (α/β = 10)</th></tr>
+        <tr><td>A: 35 × 2 Gy</td><td>70 × (1 + 2/3) = 116,7 Gy</td><td>70 × (1 + 0,2) = 84,0 Gy</td></tr>
+        <tr><td>B: 70 × 1,15 Gy</td><td>80,5 × (1 + 1,15/3) = 111,4 Gy</td><td>80,5 × (1 + 0,115) = 89,8 Gy</td></tr>
+      </table></div>
+      <p>Nhận xét: phác đồ B có BED mô bướu cao hơn (89,8 so với 84,0) nhưng BED mô muộn thấp hơn (111,4 so với 116,7). Đó là lợi thế sinh học của hyperfractionation. Bạn sẽ tự tính lại ở Module 1.</p>
+    </section>
+
+    <!-- MỤC 6 -->
+    <section class="muc">
+      <h2>6. Hai điều chỉnh nâng cao</h2>
+      <h3>Tái sinh tế bào u (dùng trong Module 2)</h3>
+      <div class="cong-thuc"><math display="block"><msub><mi mathvariant="normal">BED</mi><mtext>có tái sinh</mtext></msub><mo>=</mo><mi mathvariant="normal">BED</mi><mo>−</mo><mi>K</mi><mo>⋅</mo><mrow><mo>(</mo><mi>T</mi><mo>−</mo><msub><mi>T</mi><mi>k</mi></msub><mo>)</mo></mrow></math></div>
+      <p>T là tổng thời gian điều trị (ngày). Tk là ngày bắt đầu tái sinh nhanh. K là lượng BED mất đi mỗi ngày. Chỉ trừ khi T lớn hơn Tk. Hall tính K như sau, với α = 0,3 mỗi Gy và T<sub>pot</sub> = 5 ngày (thời gian nhân đôi tiềm năng của u), được K khoảng 0,46 Gy mỗi ngày và T<sub>k</sub> = 21 ngày:</p>
+      <div class="cong-thuc"><math display="block"><mi>K</mi><mo>=</mo><mfrac><mn>0,693</mn><mrow><mi>α</mi><mo>⋅</mo><msub><mi>T</mi><mtext>pot</mtext></msub></mrow></mfrac></math></div>
+      <h3>Sửa chữa chưa hoàn toàn (tùy chọn nâng cao)</h3>
+      <div class="cong-thuc"><math display="block"><mi mathvariant="normal">BED</mi><mo>=</mo><mi>n</mi><mo>⋅</mo><mi>d</mi><mo>⋅</mo><mrow><mo>[</mo><mn>1</mn><mo>+</mo><mfrac><mrow><mo>(</mo><mn>1</mn><mo>+</mo><msub><mi>H</mi><mi>m</mi></msub><mo>)</mo><mo>⋅</mo><mi>d</mi></mrow><mrow><mi>α</mi><mo>/</mo><mi>β</mi></mrow></mfrac><mo>]</mo></mrow></math></div>
+      <p>Hm càng lớn khi khoảng cách giữa 2 buổi càng ngắn so với thời gian bán sửa chữa của mô. Với 2 buổi mỗi ngày, Hm tính như sau, trong đó Δt là khoảng cách giữa 2 buổi và T<sub>½</sub> là thời gian bán sửa chữa của mô:</p>
+      <div class="cong-thuc"><math display="block" style="font-size:1.8rem"><msub><mi>H</mi><mi>m</mi></msub><mo>=</mo><msup><mn>2</mn><mrow><mo>−</mo><mi>Δ</mi><mi>t</mi><mo>/</mo><msub><mi>T</mi><mtext>½</mtext></msub></mrow></msup></math></div>
+    </section>
+
+    <!-- TÓM TẮT -->
+    <section class="tom-tat">
+      <h2>Tóm tắt 5 ý chính</h2>
+      <ol>
+        <li>Đường sống sót theo mô hình LQ có hai thành phần, α/β là liều mà hai thành phần bằng nhau.</li>
+        <li>Mô muộn có α/β thấp, u thường có α/β cao.</li>
+        <li>Liều mỗi buổi nhỏ bảo vệ mô muộn nhiều hơn so với u, nên có thể tăng tổng liều.</li>
+        <li>BED và EQD2 giúp so sánh các phác đồ khác nhau.</li>
+        <li>Cần khoảng cách đủ dài giữa 2 buổi trong ngày, và thời gian điều trị không nên kéo dài vì u tái sinh.</li>
+      </ol>
+    </section>
+
+    <p class="nguon">Nguồn: Hall &amp; Giaccia, <i>Radiobiology for the Radiologist</i> (2018), chương 23 (trang PDF 760, 774–777). Joiner &amp; van der Kogel, <i>Basic Clinical Radiobiology</i> (5th ed.), mục 9.5–9.8 (trang PDF 113–115) và 10.6 (trang PDF 127–128).</p>
+
+    <div class="dieu-huong">
+      <a class="nut" href="index.html">Trang chủ</a>
+      <a class="nut" href="module1.html">Module 1</a>
+    </div>
+
+  </main>
+
+  <footer>
+    Nhóm 5 | Môn Sinh học bức xạ | Giảng viên ... | 2026
+  </footer>
+
+</body>
+</html>
